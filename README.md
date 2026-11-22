@@ -6,7 +6,7 @@ It returns raw values; consumers escape or encode them for their output context.
 
 ## Installation
 
-Requires PHP 8.5 and Kirby 5.6.1 or later within Kirby 5.
+Requires PHP 8.5 and Kirby 6.
 The Composer package is `zeimoto/compute` and installs into
 `site/plugins/zeimoto-compute`. Release versions come from Git tags.
 
