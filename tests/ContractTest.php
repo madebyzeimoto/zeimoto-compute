@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Zeimoto\Compute\Tests;
 
 use Kirby\Cms\Page;
+use Kirby\Toolkit\I18n;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 final class ContractTest extends PluginTestCase
@@ -85,6 +86,20 @@ final class ContractTest extends PluginTestCase
       self::assertFalse($page->isIndexable());
     }
     self::assertSame("Disabled", $app->site()->computedIndexingStatusLabel());
+  }
+
+  public function testIndexingStatusLabelUsesPanelTranslations(): void
+  {
+    $app = $this->app(site: ["content" => ["indexingStatus" => "true"]]);
+    self::assertSame("Enabled", $app->site()->computedIndexingStatusLabel());
+
+    $app->setCurrentTranslation("de");
+    self::assertSame("Enabled", $app->site()->computedIndexingStatusLabel());
+
+    $app = $this->app(options: ["zeimoto.compute.indexing" => false], site: ["content" => ["indexingStatus" => "true"]]);
+    $app->setCurrentTranslation("de");
+    self::assertSame(I18n::translate("disabled", null, "de"), $app->site()->computedIndexingStatusLabel());
+    self::assertNotSame("Disabled", $app->site()->computedIndexingStatusLabel());
   }
 
   public function testMissingSiteIndexingDisablesOrdinaryPages(): void

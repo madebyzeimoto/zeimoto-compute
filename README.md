@@ -94,8 +94,11 @@ Two methods intentionally remain on Kirby models:
   the page uses the `system`, `legal`, or `policy` template, the page disables indexing,
   an ancestor uses the `system`, `legal`, or `policy` template, or an ancestor disables child indexing.
 - `$site->computedIndexingStatusLabel(): string` returns `Enabled` or `Disabled`
-  for the Panel blueprint query `{{ site.computedIndexingStatusLabel }}`; an
-  unset site toggle or disabled deployment indexing reads as `Disabled`.
+  in the current Panel language for the Panel blueprint query
+  `{{ site.computedIndexingStatusLabel }}`; an unset site toggle or disabled
+  deployment indexing reads as `Disabled`. `Enabled` is the plugin key
+  `zeimoto-compute.indexing-status.enabled`, registered from
+  `languages/blueprints/en.php`; `Disabled` reuses Kirby's core `disabled` key.
 
 Other derived values belong on `Compute`. Direct field reads and one-off Kirby
 conversions stay with their consumers when no derived domain value is involved.

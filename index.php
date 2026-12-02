@@ -17,6 +17,8 @@ use Zeimoto\Compute\Compute;
 
 require_once __DIR__ . "/src/Compute.php";
 
+$flatten = require __DIR__ . "/languages/flatten-blueprint-translations.php";
+
 $loadMethods = function (string $group): array {
   $methods = [];
 
@@ -40,6 +42,9 @@ Kirby::plugin("zeimoto/compute", [
   ],
   "siteMethods" => $loadMethods("site"),
   "pageMethods" => $loadMethods("page"),
+  "translations" => [
+    "en" => $flatten(require __DIR__ . "/languages/blueprints/en.php"),
+  ],
   "hooks" => [
     "page.render:before" => function (array $data, Page $page): array {
       $data["compute"] = compute($page);
