@@ -98,8 +98,8 @@ final class ContractTest extends PluginTestCase
 
     $app = $this->app(options: ["zeimoto.compute.indexing" => false], site: ["content" => ["indexingStatus" => "true"]]);
     $app->setCurrentTranslation("de");
-    self::assertSame(I18n::translate("disabled", null, "de"), $app->site()->computedIndexingStatusLabel());
-    self::assertNotSame("Disabled", $app->site()->computedIndexingStatusLabel());
+    self::assertSame("Disabled", $app->site()->computedIndexingStatusLabel());
+    self::assertNotSame(I18n::translate("disabled", null, "de"), $app->site()->computedIndexingStatusLabel());
   }
 
   public function testMissingSiteIndexingDisablesOrdinaryPages(): void

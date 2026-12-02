@@ -96,9 +96,12 @@ Two methods intentionally remain on Kirby models:
 - `$site->computedIndexingStatusLabel(): string` returns `Enabled` or `Disabled`
   in the current Panel language for the Panel blueprint query
   `{{ site.computedIndexingStatusLabel }}`; an unset site toggle or disabled
-  deployment indexing reads as `Disabled`. `Enabled` is the plugin key
-  `zeimoto-compute.indexing-status.enabled`, registered from
-  `languages/blueprints/en.php`; `Disabled` reuses Kirby's core `disabled` key.
+  deployment indexing reads as `Disabled`. Both words are plugin keys,
+  `zeimoto-compute.indexing-status.enabled` and
+  `zeimoto-compute.indexing-status.disabled`, registered from
+  `languages/blueprints/en.php`, so they always change language together.
+  Kirby's core `disabled` key is not used: some languages translate it as
+  "locked" (German "Gesperrt").
 
 Other derived values belong on `Compute`. Direct field reads and one-off Kirby
 conversions stay with their consumers when no derived domain value is involved.

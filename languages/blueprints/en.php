@@ -12,6 +12,7 @@ declare(strict_types=1);
 return [
   "zeimoto-compute" => [
     "indexing-status" => [
+      "disabled" => "Disabled",
       "enabled" => "Enabled",
     ],
   ],
