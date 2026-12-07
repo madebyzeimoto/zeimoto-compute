@@ -59,6 +59,23 @@ final class ContractTest extends PluginTestCase
     self::assertNull($compute->twitterHandle());
   }
 
+  public function testLocaleTakesTheRegionFromTheConfiguredLocale(): void
+  {
+    $languages = [
+      ["code" => "en", "default" => true, "url" => "http://localhost", "locale" => ["LC_ALL" => "en"]],
+      ["code" => "pt", "url" => "http://localhost/pt", "locale" => ["LC_ALL" => "pt_BR.utf-8"]],
+      ["code" => "ja", "url" => "http://localhost/ja", "locale" => "ja-JP"],
+      ["code" => "de", "url" => "http://localhost/de", "locale" => "de"],
+      ["code" => "sv", "url" => "http://localhost/sv", "locale" => "sv_SE@euro"],
+    ];
+    $app = $this->app(extra: ["languages" => $languages]);
+    $expected = ["en" => "en_US", "pt" => "pt_BR", "ja" => "ja_JP", "de" => "de_DE", "sv" => "sv_SE"];
+    foreach ($expected as $code => $locale) {
+      $app->setCurrentLanguage($code);
+      self::assertSame($locale, compute(new Page(["slug" => "ordinary"]))->locale(), $code);
+    }
+  }
+
   public function testSystemDescendantsCannotEnableIndexing(): void
   {
     $this->app(site: ["content" => ["indexingStatus" => "true"]]);

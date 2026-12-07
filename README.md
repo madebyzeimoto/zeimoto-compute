@@ -56,25 +56,25 @@ page-bound instance. Identity and PWA methods always resolve the owning site.
 
 ## Public methods
 
-| Methods                                | Return and behavior                                                                                                                                                                     |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title()`, `description()`             | `Field`; metadata title falls back through model title, site metadata title, and site title; metadata description falls back to the site's metadata description                         |
-| `plainText(Field $field)`              | `string`; strips HTML, preserves block and line-break word boundaries, decodes entities, and normalizes whitespace                                                                      |
-| `canonicalUrl()`                       | `string`; metadata canonical URL, falling back to the model URL                                                                                                                         |
-| `schemaType()`, `opengraphType()`      | `string`; home always resolves to `HomePage`; other schema types default to `WebPage`; Open Graph maps `Article` to `article`, `ProfilePage` to `profile`, and other types to `website` |
-| `opengraphImage()`                     | `Obj` or `null`; model image falls back to site image and requests a 1200×630 crop; exposes `file`, `url`, actual `width` and `height`, and optional `alt`                              |
-| `lang()`, `locale()`                   | `string`; lowercase language and formatted `language_REGION`, defaulting to `en` and `en_US`; bare English maps to US and other bare codes use their uppercase language as region       |
-| `entityType()`                         | `string`; site entity type, defaulting to `person`                                                                                                                                      |
-| `schemaEntityType()`                   | `string`; Schema.org type of the entity node: `Person`, `Organization`, or `Brand`                                                                                                      |
-| `entityName()`, `entityShortName()`    | `Field`; entity name falls back to site title; short name falls back to resolved entity name                                                                                            |
-| `entityId()`, `entityUrl()`            | `string`; site URL plus the entity-type fragment; selected `entityPage` URL falls back to site URL                                                                                      |
-| `schemaAgentId()`, `schemaAgentType()` | `string`; a brand's agent uses the site's organization ID; agent type is `Person` for a person, otherwise `Organization`                                                                |
-| `sameAs()`                             | `array`; profile URLs from the host's `socials` collection                                                                                                                              |
-| `twitterHandle()`                      | `string` or `null`; first nonempty X username with one leading `@`                                                                                                                      |
-| `faviconUrl(int $size)`                | `string` or `null`; square PNG thumbnail URL, absent when no site favicon is selected                                                                                                   |
-| `manifestDescription()`                | `Field`; site metadata description falls back to site title                                                                                                                             |
-| `pwaDisplay()`, `pwaOrientation()`     | `Field`; site PWA settings default to `standalone` and `portrait`                                                                                                                       |
-| `themeLightMode()`                     | `Field`; site light theme color defaults to `#ffffff`                                                                                                                                   |
+| Methods                                | Return and behavior                                                                                                                                                                                                                                                           |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title()`, `description()`             | `Field`; metadata title falls back through model title, site metadata title, and site title; metadata description falls back to the site's metadata description                                                                                                               |
+| `plainText(Field $field)`              | `string`; strips HTML, preserves block and line-break word boundaries, decodes entities, and normalizes whitespace                                                                                                                                                            |
+| `canonicalUrl()`                       | `string`; metadata canonical URL, falling back to the model URL                                                                                                                                                                                                               |
+| `schemaType()`, `opengraphType()`      | `string`; home always resolves to `HomePage`; other schema types default to `WebPage`; Open Graph maps `Article` to `article`, `ProfilePage` to `profile`, and other types to `website`                                                                                       |
+| `opengraphImage()`                     | `Obj` or `null`; model image falls back to site image and requests a 1200×630 crop; exposes `file`, `url`, actual `width` and `height`, and optional `alt`                                                                                                                    |
+| `lang()`, `locale()`                   | `string`; lowercase language and formatted `language_REGION`, defaulting to `en` and `en_US`; the region comes from the language's configured locale, such as `pt_BR.utf-8`; without one, bare English maps to US and other bare codes use their uppercase language as region |
+| `entityType()`                         | `string`; site entity type, defaulting to `person`                                                                                                                                                                                                                            |
+| `schemaEntityType()`                   | `string`; Schema.org type of the entity node: `Person`, `Organization`, or `Brand`                                                                                                                                                                                            |
+| `entityName()`, `entityShortName()`    | `Field`; entity name falls back to site title; short name falls back to resolved entity name                                                                                                                                                                                  |
+| `entityId()`, `entityUrl()`            | `string`; site URL plus the entity-type fragment; selected `entityPage` URL falls back to site URL                                                                                                                                                                            |
+| `schemaAgentId()`, `schemaAgentType()` | `string`; a brand's agent uses the site's organization ID; agent type is `Person` for a person, otherwise `Organization`                                                                                                                                                      |
+| `sameAs()`                             | `array`; profile URLs from the host's `socials` collection                                                                                                                                                                                                                    |
+| `twitterHandle()`                      | `string` or `null`; first nonempty X username with one leading `@`                                                                                                                                                                                                            |
+| `faviconUrl(int $size)`                | `string` or `null`; square PNG thumbnail URL, absent when no site favicon is selected                                                                                                                                                                                         |
+| `manifestDescription()`                | `Field`; site metadata description falls back to site title                                                                                                                                                                                                                   |
+| `pwaDisplay()`, `pwaOrientation()`     | `Field`; site PWA settings default to `standalone` and `portrait`                                                                                                                                                                                                             |
+| `themeLightMode()`                     | `Field`; site light theme color defaults to `#ffffff`                                                                                                                                                                                                                         |
 
 Fields may be empty where no fallback is defined. Check nullable image and icon
 results before emitting markup. Returned fields and strings are unescaped:
@@ -118,11 +118,12 @@ in staging and uses it in its robots route too.
 The host owns the content blueprints, routes, and rendering snippets; this plugin
 does not register those surfaces.
 
-`sameAs()` and `twitterHandle()` require the named `socials` collection.
+`sameAs()` and `twitterHandle()` read the named `socials` collection.
 The kit supplies it through `zeimoto/socials`. Manual integrations must
 register an iterable collection whose entries provide `url()`, `platform()`, and
 `username()`; X entries use platform `x`. An empty collection represents no
-configured profiles. The plugin does not provide a fallback for a missing collection.
+configured profiles, and a missing collection behaves the same way: both
+methods then return no profiles.
 
 ## Entity Page migration
 

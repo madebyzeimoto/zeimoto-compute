@@ -21,8 +21,9 @@ use Kirby\Toolkit\Obj;
 
 final class Compute
 {
-  // Region for a bare language code: uppercasing the language is right for
-  // most (de→DE, fr→FR) but not all, so the known exceptions live here.
+  // Region for a bare language code without a configured locale region:
+  // uppercasing the language is right for many (de→DE, fr→FR) but not all,
+  // so the known exceptions live here.
   private const REGION_BY_LANGUAGE = ["en" => "US"];
 
   public function __construct(private readonly Page|Site $model)
@@ -143,6 +144,12 @@ final class Compute
 
   public function locale(): string
   {
+    // A configured locale such as pt_BR.utf-8 names the region exactly.
+    $configured = $this->site()->kirby()->language()?->locale(LC_ALL);
+    if (is_string($configured) && preg_match('/^([a-z]{2,3})[_-]([a-z]{2}|\d{3})(?=$|[.@])/i', $configured, $match)) {
+      return strtolower($match[1]) . "_" . strtoupper($match[2]);
+    }
+
     $parts = $this->languageParts("en_US");
     $language = strtolower($parts[0]);
     $region = $parts[1] ?? self::REGION_BY_LANGUAGE[$language] ?? $language;
